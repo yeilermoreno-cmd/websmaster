@@ -25,11 +25,26 @@ Y entrar a <http://localhost:8080>.
 ## Estructura
 
 ```
-index.html              Marcado y contenido (español, con datos estructurados schema.org)
-assets/css/style.css    Sistema visual completo
-assets/js/scene.js      Motor 3D: WebGL + raymarching + PBR
-assets/js/app.js        Interfaz: cotizador, cursor, tilt, formulario, reveal
+index.html                     Marcado y contenido (español, schema.org)
+assets/css/style.css           Sistema visual completo
+assets/js/scene.js             Motor 3D: WebGL + raymarching + PBR
+assets/js/app.js               Interfaz: cotizador, cursor, tilt, formulario
+.github/workflows/pages.yml    Publicación automática en GitHub Pages
 ```
+
+---
+
+## Publicación
+
+Cada cambio que llega a `main` se publica solo en GitHub Pages:
+
+<https://yeilermoreno-cmd.github.io/websmaster/>
+
+No hay paso de compilación: el sitio se sube tal cual está en el repositorio. Para desplegar a mano en cualquier momento, entra a la pestaña **Actions**, elige *Publicar en GitHub Pages* y pulsa **Run workflow**.
+
+### Con dominio propio
+
+Cuando tengas el dominio, crea un archivo `CNAME` en la raíz con el dominio dentro (por ejemplo `websmaster.co`) y apunta el DNS a GitHub Pages. Las etiquetas `canonical` y Open Graph de `index.html` ya apuntan a `https://websmaster.co/`; mientras el sitio viva en la URL de Pages, esas etiquetas señalan al dominio definitivo, que es lo que conviene para SEO.
 
 ---
 
