@@ -10,7 +10,7 @@
   var CONFIG = {
     phone: '+57 310 870 6807',   // se muestra tal cual en la página
     whatsapp: '573108706807',    // solo dígitos, con indicativo país
-    email: 'hola@websmaster.co',
+    email: 'websmaster@gmail.com',
     city: 'Llanogrande, Rionegro'
   };
 
