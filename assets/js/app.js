@@ -8,8 +8,8 @@
      CONFIGURACIÓN — cambia estos datos por los reales
      --------------------------------------------------------- */
   var CONFIG = {
-    phone: '+57 300 000 0000',   // se muestra tal cual en la página
-    whatsapp: '573000000000',    // solo dígitos, con indicativo país
+    phone: '+57 310 870 6807',   // se muestra tal cual en la página
+    whatsapp: '573108706807',    // solo dígitos, con indicativo país
     email: 'hola@websmaster.co',
     city: 'Llanogrande, Rionegro'
   };

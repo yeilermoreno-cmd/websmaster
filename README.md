@@ -71,16 +71,18 @@ El contenido nunca depende de que el 3D funcione:
 
 ## Antes de publicar
 
-Los datos de contacto son **marcadores de posición**. Cámbialos en `assets/js/app.js`, al inicio del archivo:
+El teléfono ya es el real. **El correo sigue siendo un marcador de posición.** Los datos viven juntos al inicio de `assets/js/app.js`:
 
 ```js
 var CONFIG = {
-  phone:    '+57 300 000 0000',   // como se muestra en pantalla
-  whatsapp: '573000000000',       // solo dígitos, con indicativo de país
-  email:    'hola@websmaster.co',
+  phone:    '+57 310 870 6807',   // como se muestra en pantalla
+  whatsapp: '573108706807',       // solo dígitos, con indicativo de país
+  email:    'hola@websmaster.co', // ← cambiar por el correo real
   city:     'Llanogrande, Rionegro'
 };
 ```
+
+Si cambias el teléfono, actualízalo también en el bloque `application/ld+json` de `index.html` (campo `telephone`) y en el texto de respaldo de la tarjeta de WhatsApp, que existe para quien navegue sin JavaScript.
 
 Revisa además:
 
