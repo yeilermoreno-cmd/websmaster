@@ -42,6 +42,10 @@ Cada cambio que llega a `main` se publica solo en GitHub Pages:
 
 No hay paso de compilación: el sitio se sube tal cual está en el repositorio. Para desplegar a mano en cualquier momento, entra a la pestaña **Actions**, elige *Publicar en GitHub Pages* y pulsa **Run workflow**.
 
+### Activación, una sola vez
+
+Antes del primer despliegue hay que activar Pages a mano en **Settings → Pages → Build and deployment → Source**, eligiendo **GitHub Actions**. El token automático de Actions no tiene permiso para activarlo por su cuenta: si falta este paso, el flujo falla con `Create Pages site failed: Resource not accessible by integration`. Hecho una vez, no hay que volver a tocarlo.
+
 ### Con dominio propio
 
 Cuando tengas el dominio, crea un archivo `CNAME` en la raíz con el dominio dentro (por ejemplo `websmaster.co`) y apunta el DNS a GitHub Pages. Las etiquetas `canonical` y Open Graph de `index.html` ya apuntan a `https://websmaster.co/`; mientras el sitio viva en la URL de Pages, esas etiquetas señalan al dominio definitivo, que es lo que conviene para SEO.

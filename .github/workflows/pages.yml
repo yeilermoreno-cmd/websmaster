@@ -26,11 +26,11 @@ jobs:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
 
+      # Requiere que Pages esté activado una vez a mano, en
+      # Settings → Pages → Build and deployment → Source: GitHub Actions.
+      # El token automático de Actions no tiene permiso para activarlo solo.
       - name: Preparar Pages
         uses: actions/configure-pages@v5
-        with:
-          # Activa Pages la primera vez, sin tener que tocar los ajustes.
-          enablement: true
 
       - name: Empaquetar el sitio
         uses: actions/upload-pages-artifact@v3
