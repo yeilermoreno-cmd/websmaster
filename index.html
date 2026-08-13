@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>Websmaster — Diseño web 3D e hiperrealista en Llanogrande, Rionegro</title>
+<meta name="description" content="Websmaster: estudio de diseño y desarrollo web en Llanogrande, Rionegro (Antioquia). Sitios hiperrealistas con interacción 3D en tiempo real. Páginas web desde $1.000.000 COP.">
+<meta name="keywords" content="diseño web Rionegro, páginas web Llanogrande, desarrollo web Antioquia, web 3D, WebGL, Websmaster">
+<meta name="author" content="Websmaster">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://websmaster.co/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Websmaster">
+<meta property="og:title" content="Websmaster — Webs hiperrealistas con interacción 3D">
+<meta property="og:description" content="Estudio web en Llanogrande, Rionegro. Experiencias 3D en tiempo real. Desde $1.000.000 COP.">
+<meta property="og:url" content="https://websmaster.co/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070a12'/%3E%3Cpath d='M12 20l7 24 7-18 7 18 7-24' fill='none' stroke='%234da3ff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<!-- Sin JavaScript el sitio sigue siendo legible y navegable -->
+<noscript><style>
+  .loader,.cursor,.stage{ display:none !important; }
+  body.is-loading{ overflow:auto !important; height:auto !important; }
+  .reveal,.hero__title .word{ opacity:1 !important; transform:none !important; }
+</style></noscript>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Websmaster",
+  "description": "Estudio de diseño y desarrollo de páginas web hiperrealistas con interacción 3D en tiempo real.",
+  "url": "https://websmaster.co/",
+  "telephone": "+573108706807",
+  "email": "websmaster@gmail.com",
+  "areaServed": ["Rionegro", "Llanogrande", "Medellín", "Antioquia", "Colombia"],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Llanogrande",
+    "addressLocality": "Rionegro",
+    "addressRegion": "Antioquia",
+    "addressCountry": "CO"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 6.1461, "longitude": -75.4122 },
+  "priceRange": "Desde $1.000.000 COP",
+  "makesOffer": {
+    "@type": "Offer",
+    "name": "Diseño y desarrollo de página web",
+    "priceCurrency": "COP",
+    "price": "1000000",
+    "priceSpecification": {
+      "@type": "PriceSpecification",
+      "minPrice": "1000000",
+      "priceCurrency": "COP"
+    }
+  }
+}
+</script>
+</head>
+<body class="is-loading">
+
+<!-- ============ PRELOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__mark">
+      <svg viewBox="0 0 120 60" aria-hidden="true">
+        <path class="loader__path" d="M10 12 L28 48 L45 22 L62 48 L80 12" pathLength="100"/>
+      </svg>
+    </div>
+    <div class="loader__meta">
+      <span class="loader__label">Compilando shaders</span>
+      <span class="loader__pct" id="loaderPct">0%</span>
+    </div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+  </div>
+</div>
+
+<!-- ============ CURSOR ============ -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor__dot"></div>
+  <div class="cursor__ring"><span class="cursor__text"></span></div>
+</div>
+
+<!-- ============ WEBGL STAGE ============ -->
+<div class="stage" id="stage" aria-hidden="true">
+  <canvas id="gl"></canvas>
+  <div class="stage__grain"></div>
+  <div class="stage__vign"></div>
+</div>
+<div class="veil" id="veil" aria-hidden="true"></div>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" data-cursor="Inicio">
+    <span class="nav__logo">
+      <svg viewBox="0 0 120 60" aria-hidden="true"><path d="M10 12 L28 48 L45 22 L62 48 L80 12" /></svg>
+    </span>
+    <span class="nav__name">websmaster<em>.</em></span>
+  </a>
+
+  <nav class="nav__links" id="navLinks" aria-label="Navegación principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#trabajo">Trabajo</a>
+    <a href="#precios">Precios</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+
+  <a href="#contacto" class="btn btn--sm btn--solid nav__cta" data-magnetic data-cursor="Hablemos">
+    <span>Cotizar</span>
+  </a>
+
+  <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+    <i></i><i></i>
+  </button>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero__inner">
+
+    <div class="hero__badge reveal">
+      <span class="dot"></span>
+      Llanogrande · Rionegro · Antioquia
+    </div>
+
+    <h1 class="hero__title">
+      <span class="line"><span class="word">Webs</span> <span class="word word--grad">hiperrealistas</span></span>
+      <span class="line"><span class="word">que</span> <span class="word">se</span> <span class="word word--out">sienten</span></span>
+      <span class="line"><span class="word word--grad">en 3 dimensiones</span></span>
+    </h1>
+
+    <p class="hero__sub reveal">
+      No hacemos plantillas. Construimos experiencias renderizadas en tiempo real
+      directamente en el navegador: luz física, reflejos, profundidad y movimiento.
+      <span class="only-gl">Todo lo que ves de fondo se está calculando <b>ahora mismo</b>, píxel por píxel.</span>
+    </p>
+
+    <div class="hero__actions reveal">
+      <a href="#precios" class="btn btn--solid" data-magnetic data-cursor="Ver planes">
+        <span>Desde $1.000.000 COP</span>
+      </a>
+      <a href="#trabajo" class="btn btn--ghost" data-magnetic data-cursor="Explorar">
+        <span>Ver el motor 3D</span>
+      </a>
+    </div>
+
+    <ul class="hero__stats reveal">
+      <li><b data-count="60">0</b><span>fps en tiempo real</span></li>
+      <li><b data-count="0" data-suffix=" dep.">0</b><span>librerías externas</span></li>
+      <li><b data-count="100">0</b><span>% código propio</span></li>
+    </ul>
+  </div>
+
+  <div class="hero__hint" aria-hidden="true">
+    <span>Arrastra para orbitar · toca para pulsar</span>
+    <i></i>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>WebGL en tiempo real</span><i>◆</i>
+    <span>Raymarching PBR</span><i>◆</i>
+    <span>Sombras suaves</span><i>◆</i>
+    <span>Reflejos de doble rebote</span><i>◆</i>
+    <span>Llanogrande · Rionegro</span><i>◆</i>
+    <span>WebGL en tiempo real</span><i>◆</i>
+    <span>Raymarching PBR</span><i>◆</i>
+    <span>Sombras suaves</span><i>◆</i>
+    <span>Reflejos de doble rebote</span><i>◆</i>
+    <span>Llanogrande · Rionegro</span><i>◆</i>
+  </div>
+</div>
+
+<!-- ============ MANIFIESTO ============ -->
+<section class="section manifest" id="manifiesto">
+  <div class="wrap">
+    <p class="eyebrow reveal">01 — Manifiesto</p>
+    <h2 class="big reveal">
+      La mayoría de las páginas son <s>documentos</s>.
+      Las nuestras son <em>espacios</em>.
+    </h2>
+    <div class="manifest__grid">
+      <p class="reveal">Cada scroll mueve una cámara real dentro de una escena con distancia, materiales y luz. La marca deja de ser una imagen plana y pasa a ser un objeto que el visitante puede girar, tocar y recordar.</p>
+      <p class="reveal">Y lo hacemos sin sacrificar lo que importa: carga rápida, texto indexable por Google, accesible desde cualquier celular y con una versión ligera automática para equipos modestos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="section" id="servicios">
+  <div class="wrap">
+    <p class="eyebrow reveal">02 — Servicios</p>
+    <h2 class="h2 reveal">Lo que construimos</h2>
+
+    <div class="cards">
+      <article class="card tilt reveal" data-cursor="Ver">
+        <div class="card__glare"></div>
+        <div class="card__body">
+          <span class="card__num">01</span>
+          <h3>Landing 3D de alto impacto</h3>
+          <p>Una sola página, una sola idea, ejecutada como una experiencia. Escena WebGL propia, animaciones ligadas al scroll y un CTA imposible de ignorar.</p>
+          <ul class="tags"><li>WebGL</li><li>Scrollytelling</li><li>Copy</li></ul>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-cursor="Ver">
+        <div class="card__glare"></div>
+        <div class="card__body">
+          <span class="card__num">02</span>
+          <h3>Sitios corporativos</h3>
+          <p>Estructura de varias secciones, blog, formularios conectados a WhatsApp y correo, panel para que edites tus textos sin depender de nadie.</p>
+          <ul class="tags"><li>CMS</li><li>SEO local</li><li>Analítica</li></ul>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-cursor="Ver">
+        <div class="card__glare"></div>
+        <div class="card__body">
+          <span class="card__num">03</span>
+          <h3>Tiendas en línea</h3>
+          <p>Catálogo, carrito, pagos con PSE y tarjetas, envíos y facturación. Vitrinas de producto en 3D para que se vea antes de comprarse.</p>
+          <ul class="tags"><li>E-commerce</li><li>Pagos</li><li>Producto 3D</li></ul>
+        </div>
+      </article>
+
+      <article class="card tilt reveal" data-cursor="Ver">
+        <div class="card__glare"></div>
+        <div class="card__body">
+          <span class="card__num">04</span>
+          <h3>Configuradores y visores</h3>
+          <p>Para finca raíz, vehículos, mobiliario o arquitectura en Llanogrande: recorridos, materiales intercambiables y cotización en vivo.</p>
+          <ul class="tags"><li>Interacción</li><li>Tiempo real</li><li>Ventas</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRABAJO / MOTOR ============ -->
+<section class="section work" id="trabajo">
+  <div class="wrap">
+    <p class="eyebrow reveal">03 — El motor</p>
+    <h2 class="h2 reveal">Toca la escena</h2>
+    <p class="lead reveal">El fondo no es un video ni un GIF. Es un render por <b>raymarching</b> escrito a mano en GLSL. Mueve los controles y observa cómo responde al instante.</p>
+
+    <div class="work__panel reveal">
+      <div class="ctrl">
+        <label for="cRough">Rugosidad del material</label>
+        <input id="cRough" type="range" min="0" max="100" value="14" data-cursor="Arrastra">
+        <output id="oRough">0.14</output>
+      </div>
+      <div class="ctrl">
+        <label for="cGlow">Intensidad de emisión</label>
+        <input id="cGlow" type="range" min="0" max="100" value="55" data-cursor="Arrastra">
+        <output id="oGlow">0.55</output>
+      </div>
+      <div class="ctrl">
+        <label for="cHue">Temperatura de luz</label>
+        <input id="cHue" type="range" min="0" max="100" value="42" data-cursor="Arrastra">
+        <output id="oHue">0.42</output>
+      </div>
+      <div class="ctrl ctrl--row">
+        <button class="chip is-on" data-toggle="reflect" data-cursor="Alternar">Reflejos</button>
+        <button class="chip is-on" data-toggle="shadow" data-cursor="Alternar">Sombras</button>
+        <button class="chip" data-toggle="wire" data-cursor="Alternar">Rayos</button>
+      </div>
+      <div class="work__readout">
+        <span><b id="statFps">—</b> fps</span>
+        <span><b id="statRes">—</b> escala</span>
+        <span><b id="statSteps">—</b> pasos/rayo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRECIOS ============ -->
+<section class="section pricing" id="precios">
+  <div class="wrap">
+    <p class="eyebrow reveal">04 — Inversión</p>
+    <h2 class="h2 reveal">Páginas web desde <span class="grad">$1.000.000</span></h2>
+    <p class="lead reveal">Precios en pesos colombianos. Sin mensualidades escondidas: el dominio y el hosting del primer año van incluidos en todos los planes.</p>
+
+    <div class="plans">
+      <article class="plan tilt reveal">
+        <div class="card__glare"></div>
+        <div class="plan__body">
+          <h3>Esencial</h3>
+          <p class="plan__for">Para emprendimientos que necesitan existir en internet, ya.</p>
+          <div class="plan__price"><span>$</span>1.000.000<em>COP</em></div>
+          <ul class="ticks">
+            <li>Landing page de una sección larga</li>
+            <li>Diseño a la medida (sin plantillas)</li>
+            <li>Fondo 3D animado incluido</li>
+            <li>Formulario + botón de WhatsApp</li>
+            <li>Dominio y hosting primer año</li>
+            <li>Entrega en 7 días hábiles</li>
+          </ul>
+          <a href="#contacto" class="btn btn--ghost btn--full" data-magnetic data-cursor="Empezar"><span>Empezar</span></a>
+        </div>
+      </article>
+
+      <article class="plan plan--feat tilt reveal">
+        <div class="card__glare"></div>
+        <div class="plan__flag">Más elegido</div>
+        <div class="plan__body">
+          <h3>Profesional</h3>
+          <p class="plan__for">Para empresas que ya venden y quieren verse como líderes.</p>
+          <div class="plan__price"><span>$</span>2.900.000<em>COP</em></div>
+          <ul class="ticks">
+            <li>Todo lo del plan Esencial</li>
+            <li>Hasta 6 secciones o páginas</li>
+            <li>Escena 3D interactiva propia</li>
+            <li>Panel para editar tus textos</li>
+            <li>SEO local Rionegro y Oriente</li>
+            <li>Google Analytics y Search Console</li>
+            <li>Entrega en 15 días hábiles</li>
+          </ul>
+          <a href="#contacto" class="btn btn--solid btn--full" data-magnetic data-cursor="Empezar"><span>Empezar</span></a>
+        </div>
+      </article>
+
+      <article class="plan tilt reveal">
+        <div class="card__glare"></div>
+        <div class="plan__body">
+          <h3>Inmersivo</h3>
+          <p class="plan__for">Tienda en línea o configurador 3D completo.</p>
+          <div class="plan__price"><span>$</span>6.500.000<em>COP</em></div>
+          <ul class="ticks">
+            <li>Todo lo del plan Profesional</li>
+            <li>Catálogo, carrito y pagos</li>
+            <li>Visor 3D de producto o recorrido</li>
+            <li>Integración con inventario</li>
+            <li>Optimización de velocidad avanzada</li>
+            <li>3 meses de soporte incluido</li>
+          </ul>
+          <a href="#contacto" class="btn btn--ghost btn--full" data-magnetic data-cursor="Empezar"><span>Empezar</span></a>
+        </div>
+      </article>
+    </div>
+
+    <!-- COTIZADOR -->
+    <div class="quote reveal" id="cotizador">
+      <div class="quote__head">
+        <h3>Arma tu proyecto</h3>
+        <p>Mueve las opciones y mira el estimado actualizarse en vivo.</p>
+      </div>
+
+      <div class="quote__grid">
+        <div class="quote__opts">
+          <div class="qrow">
+            <span class="qrow__label">Tipo de proyecto</span>
+            <div class="seg" role="group" aria-label="Tipo de proyecto">
+              <button class="seg__btn is-on" data-base="1000000" data-cursor="Elegir">Landing</button>
+              <button class="seg__btn" data-base="2900000" data-cursor="Elegir">Corporativa</button>
+              <button class="seg__btn" data-base="6500000" data-cursor="Elegir">Tienda</button>
+            </div>
+          </div>
+
+          <div class="qrow">
+            <span class="qrow__label">Secciones o páginas <b id="qPagesVal">1</b></span>
+            <input id="qPages" type="range" min="1" max="12" value="1" data-cursor="Arrastra">
+          </div>
+
+          <div class="qrow">
+            <span class="qrow__label">Extras</span>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" data-add="700000"><span>Escena 3D a medida</span><b>+$700.000</b></label>
+              <label class="opt"><input type="checkbox" data-add="450000"><span>Panel autoadministrable</span><b>+$450.000</b></label>
+              <label class="opt"><input type="checkbox" data-add="350000"><span>Redacción de textos y SEO</span><b>+$350.000</b></label>
+              <label class="opt"><input type="checkbox" data-add="600000"><span>Fotografía y video del negocio</span><b>+$600.000</b></label>
+              <label class="opt"><input type="checkbox" data-add="900000"><span>Multi-idioma (ES / EN)</span><b>+$900.000</b></label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="quote__total tilt">
+          <div class="card__glare"></div>
+          <div class="quote__totalBody">
+            <span class="quote__label">Estimado</span>
+            <div class="quote__amount" id="qTotal">$1.000.000</div>
+            <span class="quote__cur">Pesos colombianos · IVA no incluido</span>
+            <ul class="quote__break" id="qBreak"></ul>
+            <a href="#contacto" class="btn btn--solid btn--full" id="qCta" data-magnetic data-cursor="Enviar"><span>Solicitar esta propuesta</span></a>
+            <p class="quote__note">Valor de referencia. La cotización final se confirma después de una llamada de 20 minutos, sin costo.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section class="section" id="proceso">
+  <div class="wrap">
+    <p class="eyebrow reveal">05 — Proceso</p>
+    <h2 class="h2 reveal">Cómo trabajamos</h2>
+
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step__n">01</span>
+        <h3>Conversación</h3>
+        <p>20 minutos por llamada o café en Llanogrande. Entendemos a quién le vendes y qué te está frenando hoy.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">02</span>
+        <h3>Concepto</h3>
+        <p>Te mostramos la dirección visual y una prueba del efecto 3D antes de escribir el sitio completo.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">03</span>
+        <h3>Construcción</h3>
+        <p>Desarrollo a mano, sin constructores genéricos. Ves avances reales en un enlace privado cada semana.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">04</span>
+        <h3>Lanzamiento</h3>
+        <p>Publicamos, medimos y te entregamos capacitación grabada para que manejes tu sitio con confianza.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN ============ -->
+<section class="section place" id="ubicacion">
+  <div class="wrap">
+    <p class="eyebrow reveal">06 — Dónde estamos</p>
+    <h2 class="h2 reveal">Llanogrande, Rionegro</h2>
+
+    <div class="place__grid">
+      <div class="place__copy reveal">
+        <p class="lead">Estamos en el corazón del Oriente antioqueño, a minutos del Aeropuerto José María Córdova. Trabajamos presencial con negocios de Rionegro, La Ceja, El Retiro, Guarne y Marinilla — y en remoto con el resto del país.</p>
+        <dl class="facts">
+          <div><dt>Zona</dt><dd>Llanogrande, Rionegro — Antioquia, Colombia</dd></div>
+          <div><dt>Atención</dt><dd>Lunes a viernes, 8:00 a.m. – 6:00 p.m.</dd></div>
+          <div><dt>Cobertura</dt><dd>Oriente antioqueño, Medellín y remoto nacional</dd></div>
+          <div><dt>Visitas</dt><dd>Con cita previa</dd></div>
+        </dl>
+      </div>
+
+      <figure class="map reveal" data-cursor="Llanogrande">
+        <svg class="map__svg" viewBox="0 0 400 400" role="img" aria-label="Mapa estilizado de la zona de Llanogrande, Rionegro">
+          <defs>
+            <radialGradient id="mg" cx="52%" cy="46%" r="60%">
+              <stop offset="0%" stop-color="#0d2540"/>
+              <stop offset="100%" stop-color="#05070d"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="400" fill="url(#mg)"/>
+          <g class="map__grid" stroke="#1d3a5c" stroke-width=".5">
+            <path d="M0 50h400M0 100h400M0 150h400M0 200h400M0 250h400M0 300h400M0 350h400"/>
+            <path d="M50 0v400M100 0v400M150 0v400M200 0v400M250 0v400M300 0v400M350 0v400"/>
+          </g>
+          <path class="map__road" d="M-10 300 C 90 280, 150 220, 210 190 S 330 120, 420 90"/>
+          <path class="map__road" d="M60 -10 C 90 110, 160 180, 200 200 S 300 300, 330 410"/>
+          <path class="map__road map__road--thin" d="M-10 160 C 120 150, 260 250, 410 240"/>
+          <circle class="map__lake" cx="310" cy="300" r="34"/>
+          <g class="map__pin" transform="translate(208 196)">
+            <circle class="map__pulse" r="10"/>
+            <circle class="map__pulse map__pulse--2" r="10"/>
+            <circle class="map__dot" r="6"/>
+          </g>
+          <text x="208" y="176" class="map__lbl" text-anchor="middle">LLANOGRANDE</text>
+          <text x="96" y="352" class="map__lbl map__lbl--dim" text-anchor="middle">RIONEGRO</text>
+          <text x="330" y="72" class="map__lbl map__lbl--dim" text-anchor="middle">AEROPUERTO</text>
+        </svg>
+        <figcaption>6.1461° N, 75.4122° W</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="section contact" id="contacto">
+  <div class="wrap">
+    <p class="eyebrow reveal">07 — Contacto</p>
+    <h2 class="big reveal">Cuéntanos qué <em>quieres construir</em>.</h2>
+
+    <div class="contact__grid">
+      <form class="form reveal" id="form" novalidate>
+        <div class="field">
+          <input id="fName" name="nombre" type="text" required autocomplete="name" placeholder=" ">
+          <label for="fName">Tu nombre</label>
+        </div>
+        <div class="field">
+          <input id="fBiz" name="negocio" type="text" autocomplete="organization" placeholder=" ">
+          <label for="fBiz">Nombre del negocio</label>
+        </div>
+        <div class="field">
+          <input id="fMail" name="correo" type="email" required autocomplete="email" placeholder=" ">
+          <label for="fMail">Correo electrónico</label>
+        </div>
+        <div class="field">
+          <input id="fPhone" name="telefono" type="tel" autocomplete="tel" placeholder=" ">
+          <label for="fPhone">Teléfono / WhatsApp</label>
+        </div>
+        <div class="field field--full">
+          <textarea id="fMsg" name="mensaje" rows="4" required placeholder=" "></textarea>
+          <label for="fMsg">¿Qué necesitas?</label>
+        </div>
+        <div class="form__foot">
+          <button type="submit" class="btn btn--solid" data-magnetic data-cursor="Enviar"><span>Enviar mensaje</span></button>
+          <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <aside class="contact__side reveal">
+        <a class="ccard" href="#" data-contact="wa" data-cursor="WhatsApp">
+          <span class="ccard__k">WhatsApp</span>
+          <span class="ccard__v" data-slot="phone">+57 310 870 6807</span>
+        </a>
+        <a class="ccard" href="#" data-contact="mail" data-cursor="Escribir">
+          <span class="ccard__k">Correo</span>
+          <span class="ccard__v" data-slot="email">websmaster@gmail.com</span>
+        </a>
+        <div class="ccard ccard--static">
+          <span class="ccard__k">Ubicación</span>
+          <span class="ccard__v">Llanogrande, Rionegro<br>Antioquia, Colombia</span>
+        </div>
+        <p class="contact__note">Respondemos el mismo día hábil. Si prefieres, agendamos una llamada de 20 minutos sin compromiso.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__brand">
+      <span class="nav__logo">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><path d="M10 12 L28 48 L45 22 L62 48 L80 12"/></svg>
+      </span>
+      <span>websmaster<em>.</em></span>
+    </div>
+    <p class="foot__legal">© <span id="year">2026</span> Websmaster · Llanogrande, Rionegro · Antioquia, Colombia</p>
+    <button class="foot__top" data-scroll-top data-cursor="Arriba">Volver arriba ↑</button>
+  </div>
+</footer>
+
+<!-- Última red: pase lo que pase con los scripts, el sitio se muestra -->
+<script>
+  setTimeout(function () {
+    document.body.classList.add('gl-ready');
+    document.body.classList.remove('is-loading');
+  }, 8000);
+</script>
+
+<script src="assets/js/scene.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
