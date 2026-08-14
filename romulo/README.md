@@ -9,7 +9,8 @@ como reemplazo moderno de `romuloejesytrailers.com`.
 romulo/
 ├── index.html              # todo el contenido y el marcado
 ├── assets/css/style.css    # estilos (sin frameworks)
-└── assets/js/app.js        # interacción (sin librerías externas)
+├── assets/js/app.js        # interacción (sin librerías externas)
+└── assets/img/*.webp       # ilustraciones propias (ver abajo)
 ```
 
 No hay dependencias ni proceso de build. Se sube por FTP tal cual, o se sirve
@@ -73,9 +74,33 @@ San Diego: conviene reemplazarlas por las exactas del local.
 - **Colores**: las variables `--acc` y `--acc-2` en `:root` dentro de `style.css`.
 - **IVA**: la constante `IVA` en `app.js`.
 
+## Imágenes
+
+Las seis imágenes de `assets/img/` son **ilustraciones generadas para este
+proyecto** — no son fotos ni material de banco, así que no hay ningún tema de
+licencias. Están pensadas como sustitutas provisionales: en cuanto el cliente
+entregue fotos reales de su flota y su taller, se reemplazan conservando el
+mismo nombre de archivo y no hay que tocar nada más.
+
+| Archivo | Dónde aparece | Tamaño | Peso |
+|---|---|---|---|
+| `hero.webp` | fondo del hero | 1920×990 | 30 KB |
+| `estacas-1-eje.webp` | tarjeta de flota | 1200×624 | 14 KB |
+| `estacas-2-ejes.webp` | tarjeta de flota | 1200×624 | 14 KB |
+| `plataforma.webp` | tarjeta de flota | 1200×624 | 16 KB |
+| `cabinado.webp` | tarjeta de flota | 1200×624 | 14 KB |
+| `taller.webp` | banda en «Por qué Rómulo» | 1400×783 | 19 KB |
+
+Las seis suman ~116 KB. Al reemplazarlas por fotos reales, respetar las mismas
+proporciones (las tarjetas usan `aspect-ratio: 1200/624` y la banda del taller
+`1400/783`) y comprimir a WebP para no perder velocidad de carga.
+
+Si hay que regenerarlas, el script que las produce quedó fuera del repositorio:
+son escenas SVG renderizadas con Chromium. Pídelas de nuevo si las necesitas.
+
 ## Pendiente para producción
 
-- Reemplazar los SVG de los trailers por fotografías reales de la flota.
+- Reemplazar las ilustraciones por fotografías reales de la flota y del taller.
 - Añadir una imagen `assets/img/og.jpg` (1200×630) para redes sociales.
 - Conectar el formulario a un backend si se quiere además recibir los mensajes
   por correo (hoy sale directo a WhatsApp).

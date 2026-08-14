@@ -268,6 +268,16 @@ button{ font:inherit; color:inherit; }
     linear-gradient(180deg, #0a0c10 0%, #0c1015 60%, #0a0c10 100%);
 }
 .hero__canvas{ position:absolute; inset:0; width:100%; height:100%; z-index:-2; opacity:.72; }
+/* Foto de fondo: se desvanece hacia la izquierda para que el titular
+   siempre caiga sobre fondo oscuro y mantenga el contraste. */
+.hero__photo{
+  position:absolute; inset:0; z-index:-3; pointer-events:none;
+  background:url("../img/hero.webp") center right / cover no-repeat;
+  opacity:.34;
+  -webkit-mask-image:linear-gradient(96deg, transparent 30%, #000 78%, #000 92%, transparent 100%);
+  mask-image:linear-gradient(96deg, transparent 30%, #000 78%, #000 92%, transparent 100%);
+}
+@media (max-width:900px){ .hero__photo{ opacity:.2; } }
 .hero__grid{
   position:absolute; inset:0; z-index:-1; pointer-events:none;
   background-image:
@@ -514,19 +524,22 @@ button{ font:inherit; color:inherit; }
 .tr.is-hidden{ display:none; }
 
 .tr__media{
-  position:relative; padding:18px 18px 6px;
-  background:
-    radial-gradient(500px 200px at 50% 100%, rgba(255,122,24,.12), transparent 70%),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 42px),
-    #0c1015;
+  position:relative; overflow:hidden;
+  background:#0c1015;
   border-bottom:1px solid var(--line);
 }
-.tr__art{ width:100%; height:auto; display:block; }
-.tr-line{ fill:none; stroke:#c9d4e2; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
-.tr-wheel{ fill:#141a22; stroke:var(--acc); stroke-width:3.4; }
-.tr-hub{ fill:var(--acc); }
-.tr__rig{ transition:transform .5s var(--ease); }
-.tr:hover .tr__rig{ transform:translateX(7px); }
+.tr__media::after{
+  content:""; position:absolute; inset:auto 0 0 0; height:45%;
+  background:linear-gradient(180deg, transparent, rgba(12,16,21,.85));
+  pointer-events:none;
+}
+.tr__art{
+  width:100%; height:auto; display:block;
+  aspect-ratio:1200 / 624; object-fit:cover;
+  transition:transform .7s var(--ease), filter .5s;
+  filter:saturate(.94);
+}
+.tr:hover .tr__art{ transform:scale(1.05); filter:saturate(1.1) brightness(1.08); }
 
 .tr__badge{
   position:absolute; top:14px; right:14px;
@@ -666,6 +679,29 @@ button{ font:inherit; color:inherit; }
 }
 .why__i h3{ font-size:1.08rem; font-weight:700; margin:0 0 8px; }
 .why__i p{ color:var(--ink-2); font-size:.93rem; margin:0; }
+
+/* ---------- Foto ancha del taller ---------- */
+.shot{
+  position:relative; margin:0 0 clamp(50px, 7vw, 90px);
+  border:1px solid var(--line); border-radius:calc(var(--rad) + 4px);
+  overflow:hidden;
+}
+.shot img{
+  width:100%; height:auto; display:block;
+  aspect-ratio:1400 / 783; object-fit:cover;
+  transition:transform 1s var(--ease);
+}
+.shot:hover img{ transform:scale(1.03); }
+.shot figcaption{
+  position:absolute; left:0; right:0; bottom:0;
+  padding:34px 26px 20px;
+  background:linear-gradient(180deg, transparent, rgba(6,8,11,.92));
+  color:var(--ink-2); font-size:.9rem;
+}
+@media (max-width:620px){
+  .shot img{ aspect-ratio:4 / 3; }
+  .shot figcaption{ font-size:.82rem; padding:28px 18px 16px; }
+}
 
 /* ---------- Pasos ---------- */
 .steps{

@@ -157,6 +157,7 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero__photo" aria-hidden="true"></div>
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__grid" aria-hidden="true"></div>
 
@@ -394,16 +395,7 @@
 
       <article class="tr reveal" data-tags="animales carga" data-name="Trailer de estacas · 1 eje" data-day="80000" data-multi="70000" data-cap="800">
         <div class="tr__media">
-          <svg viewBox="0 0 300 160" class="tr__art" role="img" aria-label="Trailer de estacas de un eje">
-            <g class="tr__rig">
-              <path class="tr-line" d="M40 100h200"/>
-              <path class="tr-line" d="M40 100V56M70 100V56M110 100V56M150 100V56M190 100V56M240 100V56"/>
-              <path class="tr-line" d="M40 56h200"/>
-              <path class="tr-line" d="M40 100 L14 112"/>
-              <circle class="tr-wheel" cx="140" cy="118" r="16"/>
-              <circle class="tr-hub" cx="140" cy="118" r="5"/>
-            </g>
-          </svg>
+          <img class="tr__art" src="assets/img/estacas-1-eje.webp" width="1200" height="624" loading="lazy" decoding="async" alt="Trailer de estacas de un eje, capacidad 800 kg, en alquiler en Medellín">
           <span class="tr__badge">Más alquilado</span>
         </div>
         <div class="tr__body">
@@ -424,18 +416,7 @@
 
       <article class="tr reveal" data-tags="animales carga" data-name="Trailer de estacas · 2 ejes" data-day="100000" data-multi="90000" data-cap="1200">
         <div class="tr__media">
-          <svg viewBox="0 0 300 160" class="tr__art" role="img" aria-label="Trailer de estacas de dos ejes">
-            <g class="tr__rig">
-              <path class="tr-line" d="M36 100h216"/>
-              <path class="tr-line" d="M36 100V52M72 100V52M114 100V52M156 100V52M198 100V52M252 100V52"/>
-              <path class="tr-line" d="M36 52h216"/>
-              <path class="tr-line" d="M36 100 L12 112"/>
-              <circle class="tr-wheel" cx="128" cy="118" r="15"/>
-              <circle class="tr-hub" cx="128" cy="118" r="4.5"/>
-              <circle class="tr-wheel" cx="172" cy="118" r="15"/>
-              <circle class="tr-hub" cx="172" cy="118" r="4.5"/>
-            </g>
-          </svg>
+          <img class="tr__art" src="assets/img/estacas-2-ejes.webp" width="1200" height="624" loading="lazy" decoding="async" alt="Trailer de estacas de dos ejes, capacidad 1.200 kg, en alquiler en Medellín">
         </div>
         <div class="tr__body">
           <h3>Trailer de estacas · 2 ejes</h3>
@@ -455,18 +436,7 @@
 
       <article class="tr reveal" data-tags="carga vehiculos" data-name="Trailer para vehículos especiales" data-day="140000" data-multi="130000" data-cap="1200">
         <div class="tr__media">
-          <svg viewBox="0 0 300 160" class="tr__art" role="img" aria-label="Trailer plataforma para vehículos">
-            <g class="tr__rig">
-              <path class="tr-line" d="M32 104h224"/>
-              <path class="tr-line" d="M32 104V88M256 104V88"/>
-              <path class="tr-line" d="M60 88 L120 46 L200 46 L232 88"/>
-              <path class="tr-line" d="M32 104 L10 116"/>
-              <circle class="tr-wheel" cx="112" cy="122" r="15"/>
-              <circle class="tr-hub" cx="112" cy="122" r="4.5"/>
-              <circle class="tr-wheel" cx="188" cy="122" r="15"/>
-              <circle class="tr-hub" cx="188" cy="122" r="4.5"/>
-            </g>
-          </svg>
+          <img class="tr__art" src="assets/img/plataforma.webp" width="1200" height="624" loading="lazy" decoding="async" alt="Trailer plataforma con una cuatrimoto cargada, para motos y ATV">
         </div>
         <div class="tr__body">
           <h3>Trailer para vehículos especiales</h3>
@@ -486,17 +456,7 @@
 
       <article class="tr reveal" data-tags="carga cerrado" data-name="Trailer cabinado (cerrado)" data-day="200000" data-multi="200000" data-cap="1000">
         <div class="tr__media">
-          <svg viewBox="0 0 300 160" class="tr__art" role="img" aria-label="Trailer cabinado cerrado">
-            <g class="tr__rig">
-              <path class="tr-line" d="M40 104h212V44H40z"/>
-              <path class="tr-line" d="M40 104 L16 116"/>
-              <path class="tr-line" d="M196 44v60M40 74h156"/>
-              <circle class="tr-wheel" cx="100" cy="122" r="15"/>
-              <circle class="tr-hub" cx="100" cy="122" r="4.5"/>
-              <circle class="tr-wheel" cx="176" cy="122" r="15"/>
-              <circle class="tr-hub" cx="176" cy="122" r="4.5"/>
-            </g>
-          </svg>
+          <img class="tr__art" src="assets/img/cabinado.webp" width="1200" height="624" loading="lazy" decoding="async" alt="Trailer cabinado cerrado con llave, capacidad 1.000 kg">
           <span class="tr__badge tr__badge--alt">Cerrado</span>
         </div>
         <div class="tr__body">
@@ -606,6 +566,12 @@
         <p>Te decimos qué es urgente, qué puede esperar y qué opciones tienes en cada rango de precio. Tú decides.</p>
       </article>
     </div>
+
+    <figure class="shot reveal">
+      <img src="assets/img/taller.webp" width="1400" height="783" loading="lazy" decoding="async"
+           alt="Camioneta 4×4 levantada en el elevador de dos columnas del taller">
+      <figcaption>Revisión de tren delantero en elevador: el punto donde empieza todo diagnóstico serio.</figcaption>
+    </figure>
 
     <!-- PROCESO -->
     <ol class="steps">
